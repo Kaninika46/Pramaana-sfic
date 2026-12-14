@@ -1,11 +1,45 @@
 # Field usability test protocol (Gahira)
 
-Status: **planned — not yet carried out.** Nothing here is a result.
+Status: **one remote, operator-assisted test done (30 October 2026); the in-person test is still planned.**
 
 Gahira, Paschim Medinipur, is the planned *test* location (exact place to be confirmed on the
 day). Ghatal is the intended *deployment region*. Record them separately and never substitute
 one for the other. The flood model was trained and validated only around Ghatal, so a satellite
 check at Gahira is a single illustrative case, not a measure of accuracy.
+
+## Test 1 results — remote, operator-assisted (Gahira, 30 October 2026)
+
+The participant's name, photos, phone number, coordinates and land-record numbers are not
+published here or anywhere else.
+
+| Item | Observation |
+|---|---|
+| Date | 30 October 2026 |
+| Mode | Remote, operator-assisted |
+| Participant / place | One volunteer farmer; Gahira, Paschim Medinipur |
+| Record type | "Field test of this app" |
+| Consent | Recorded in the form (`consent-v1-en-2026-10-29`) |
+| Files | Two images: one field photo, one photo of a supporting document |
+| How the files arrived | As ordinary WhatsApp images; no capture date and no GPS (no EXIF) |
+| Location | Typed in manually; no GPS accuracy |
+| Crop | Rice |
+| File fingerprints re-checked | Both: MATCH |
+| Dossier | v1 generated the same day |
+| Satellite check | Not run when dossier v1 was generated |
+| Helper / field operator name | Left blank |
+| Phone model / network | Not recorded |
+| Confusing words / labels | Not recorded |
+| Participant's own comments | Not recorded |
+| Participant wants data kept / deleted | Not recorded |
+
+### What we learned
+
+1. Photos sent the normal WhatsApp way lose their capture date and GPS. This is why the
+   protocol asks for photos to be sent as a "Document", and why in the next test a helper
+   uploads them in person, from the field.
+2. Always fill in the "Helper / field operator name".
+3. One remote case checks the workflow, not effectiveness. The in-person test is planned by
+   January 2027.
 
 ## Purpose
 
@@ -60,7 +94,7 @@ When submitting:
 - If a flood date applies, the satellite check for that field and date is one illustrative case
   outside the validated area (see above), not a measure of accuracy.
 
-## Afterwards — record (fill in only what actually happened)
+## Record template for the next test (fill in only what actually happened)
 
 | Item | Observation |
 |---|---|

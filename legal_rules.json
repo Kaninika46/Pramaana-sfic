@@ -92,14 +92,14 @@
       "duration_hours": 72,
       "source": "Revamped PMFBY Operational Guidelines, cl. 21.5.5.4 (as recorded by the project legal lead; edition date and page still OPEN)",
       "applicability_verified": false,
-      "applicability_note": "Applies only if the claimant is insured under PMFBY for this crop and season. West Bengal has reportedly run its own state scheme (Bangla Shasya Bima) in place of PMFBY since 2019, so PMFBY applicability to a Ghatal claimant must be checked case by case."
+      "applicability_note": "Applies only if the claimant is insured under PMFBY for this crop and season. West Bengal ran its own state scheme (Bangla Shasya Bima) in place of PMFBY from Kharif 2019 and rejoined PMFBY from Kharif 2026 (PIB PMFBY factsheet, 29 Aug 2026). Check which scheme covers the claimant's policy for this season."
     },
     "BSB": {
       "label": "Bangla Shasya Bima (West Bengal state scheme)",
       "duration_hours": null,
       "source": null,
       "applicability_verified": false,
-      "applicability_note": "No intimation rule has been configured for this scheme. Obtain the current scheme notification / insurer instructions before relying on any deadline."
+      "applicability_note": "West Bengal's state scheme from Kharif 2019; the state rejoined PMFBY from Kharif 2026, so check which scheme covers the claimant's crop and season. No intimation rule has been configured for this scheme. Obtain the current scheme notification / insurer instructions before relying on any deadline."
     },
     "OTHER": {
       "label": "Other insurance / compensation scheme",
@@ -149,7 +149,7 @@
       {
         "ref": "pmfby_72h_trigger",
         "flag": "APPLICABILITY_UNVERIFIED",
-        "detail": "Clause numbers recorded by the legal lead; edition/page still open; applicability in West Bengal (state scheme) unverified. Countdown is shown only as provisional."
+        "detail": "Clause numbers recorded by the legal lead; edition/page still open. Updated 2026-12-14: West Bengal rejoined PMFBY from Kharif 2026 (PIB PMFBY factsheet, 29 Aug 2026), so the scheme can apply in Ghatal from that season; whether a given claimant is insured must still be checked. Legal lead to confirm. Countdown is shown only as provisional."
       },
       {
         "ref": "dpdp_act_2023.delete_button_notice",

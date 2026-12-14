@@ -118,10 +118,12 @@ STRINGS: Dict[str, Dict[str, str]] = {
                                "bn": "নেই। প্রমাণ কোনো বিমা সংস্থা, জেলা আইনি পরিষেবা কর্তৃপক্ষ (DLSA), আদালত "
                                      "বা সরকারি পোর্টালের সঙ্গে <strong>যুক্ত নয়</strong>।"},
     "home.field_validation": {"en": "Field validation", "bn": "মাঠে পরীক্ষা"},
-    "home.field_validation_html": {"en": "No field test has been recorded yet. See "
-                                         "<a href=\"{url}\">field-testing plan</a>.",
-                                   "bn": "এখনও মাঠে কোনো পরীক্ষা লেখা হয়নি। দেখুন "
-                                         "<a href=\"{url}\">মাঠে পরীক্ষার পরিকল্পনা (ইংরেজি)</a>।"},
+    "home.field_validation_html": {"en": "One remote usability test (Gahira, 30 Oct 2026): photos sent by "
+                                         "WhatsApp arrived without date or GPS. In-person test planned. See "
+                                         "<a href=\"{url}\">field-testing notes</a>.",
+                                   "bn": "দূর থেকে একটি ব্যবহার-পরীক্ষা হয়েছে (৩০ অক্টোবর ২০২৬): হোয়াটসঅ্যাপে "
+                                         "পাঠানো ছবিতে তারিখ বা জিপিএস লোকেশন ছিল না। সরাসরি মাঠে পরীক্ষা এখনও "
+                                         "বাকি। দেখুন <a href=\"{url}\">মাঠে পরীক্ষার বিবরণ (ইংরেজি)</a>।"},
 
     # ------------------------------------------------------------ report form
     "report.title": {"en": "Report a loss", "bn": "ক্ষতির খবর দিন"},
