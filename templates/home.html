@@ -2,6 +2,11 @@
 {% block title_i18n %}data-i18n-title="{{ i18n_json(tx('home.title')) }}"{% endblock %}
 {% block title %}{{ t('home.title') }}{% endblock %}
 {% block content %}
+{% if flood_alert %}
+<div class="notice notice-danger" role="alert" id="flood-banner">
+  {{ tb('home.flood_banner_html', date=flood_alert.date_ist, url=url_for('report')) }}
+</div>
+{% endif %}
 <section class="hero">
   <h1>{{ tb('home.h1') }}</h1>
   <p>{{ tb('home.intro') }}</p>
@@ -25,6 +30,8 @@
     <p>{{ tb('home.card_verify_p') }}</p>
   </a>
 </div>
+
+<p class="muted">{{ tb('home.flood_watch_html', url=url_for('flood_watch')) }}</p>
 
 <div class="grid grid-2">
   <section class="panel">

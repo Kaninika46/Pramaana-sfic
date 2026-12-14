@@ -28,7 +28,7 @@ LANG_NAMES = {"en": "English", "bn": "বাংলা"}
 # Pages that follow the visitor's language choice. Everything else is English.
 FARMER_ENDPOINTS = frozenset({
     "index", "report", "report_done", "track", "track_case", "track_add_evidence",
-    "track_erasure_request", "track_download", "verify_file", "set_language",
+    "track_erasure_request", "track_download", "verify_file", "set_language", "flood_watch",
 })
 
 STRINGS: Dict[str, Dict[str, str]] = {
@@ -41,6 +41,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
     "nav.report": {"en": "Report a loss", "bn": "ক্ষতির খবর দিন"},
     "nav.track": {"en": "Track a case", "bn": "দাবির অবস্থা দেখুন"},
     "nav.verify": {"en": "Verify a file", "bn": "ফাইল যাচাই করুন"},
+    "nav.flood_watch": {"en": "Flood watch", "bn": "বন্যা-নজরদারি"},
     "nav.about": {"en": "About & limits", "bn": "পরিচিতি ও সীমাবদ্ধতা (ইংরেজি)"},
     "nav.reviewer": {"en": "Reviewer", "bn": "পর্যালোচক"},
     "nav.reviewer_signin": {"en": "Reviewer sign-in", "bn": "পর্যালোচকের লগ-ইন"},
@@ -124,6 +125,45 @@ STRINGS: Dict[str, Dict[str, str]] = {
                                    "bn": "দূর থেকে একটি ব্যবহার-পরীক্ষা হয়েছে (৩০ অক্টোবর ২০২৬): হোয়াটসঅ্যাপে "
                                          "পাঠানো ছবিতে তারিখ বা জিপিএস লোকেশন ছিল না। সরাসরি মাঠে পরীক্ষা এখনও "
                                          "বাকি। দেখুন <a href=\"{url}\">মাঠে পরীক্ষার বিবরণ (ইংরেজি)</a>।"},
+
+    "home.flood_banner_html": {"en": "<strong>Possible flooding detected near Ghatal on {date}.</strong> "
+                                     "If your crop was damaged, <a href=\"{url}\">report it now</a> — the "
+                                     "official deadline is 72 hours.",
+                               "bn": "<strong>{date} তারিখে ঘাটালের কাছে সম্ভাব্য বন্যা ধরা পড়েছে।</strong> "
+                                     "আপনার ফসলের ক্ষতি হলে <a href=\"{url}\">এখনই খবর দিন</a> — সরকারি "
+                                     "সময়সীমা ৭২ ঘণ্টা।"},
+    "home.flood_watch_html": {"en": "Satellite flood check for the Ghatal area: <a href=\"{url}\">Flood watch</a>.",
+                              "bn": "ঘাটাল এলাকার উপগ্রহ দিয়ে বন্যা-পরীক্ষা: <a href=\"{url}\">বন্যা-নজরদারি</a>।"},
+
+    # ------------------------------------------------------------ flood watch
+    "fw.title": {"en": "Flood watch", "bn": "বন্যা-নজরদারি"},
+    "fw.h1": {"en": "Flood watch — Ghatal area", "bn": "বন্যা-নজরদারি — ঘাটাল এলাকা"},
+    "fw.intro": {"en": "Results of the automatic satellite check, newest first.",
+                 "bn": "উপগ্রহ দিয়ে স্বয়ংক্রিয় পরীক্ষার ফল, সবচেয়ে নতুনটি আগে।"},
+    "fw.empty": {"en": "No satellite checks have been recorded yet.",
+                 "bn": "এখনও কোনো উপগ্রহ-পরীক্ষার ফল নেই।"},
+    "fw.date": {"en": "Date (IST)", "bn": "তারিখ (ভারতীয় সময়)"},
+    "fw.flood_area": {"en": "Flood area", "bn": "বন্যার এলাকা"},
+    "fw.result": {"en": "Result", "bn": "ফল"},
+    "fw.result_confirmed": {"en": "Flood detected, confirmed by Sentinel-2",
+                            "bn": "বন্যা ধরা পড়েছে, Sentinel-2 উপগ্রহে নিশ্চিত"},
+    "fw.result_unconfirmed": {"en": "Possible flood, not yet confirmed (cloud)",
+                              "bn": "সম্ভাব্য বন্যা, এখনও নিশ্চিত নয় (মেঘ)"},
+    "fw.result_rejected": {"en": "Radar alert rejected: Sentinel-2 showed dry fields",
+                           "bn": "রাডারের সতর্কবার্তা বাতিল: Sentinel-2-এ জমি শুকনো দেখা গেছে"},
+    "fw.result_none": {"en": "No flood alert", "bn": "বন্যার কোনো সতর্কবার্তা নেই"},
+    "fw.replay": {"en": "Replay of a past flood", "bn": "আগের একটি বন্যার পুনরায় পরীক্ষা"},
+    "fw.map_alt": {"en": "Map of the satellite check on {date}", "bn": "{date}-এর উপগ্রহ-পরীক্ষার মানচিত্র"},
+    "fw.key": {"en": "Colour key", "bn": "রঙের মানে"},
+    "fw.key_flood": {"en": "Flood", "bn": "বন্যা"},
+    "fw.key_uncertain": {"en": "Uncertain (never counted)", "bn": "অনিশ্চিত (কখনও গোনা হয় না)"},
+    "fw.key_not_flood": {"en": "Not flood", "bn": "বন্যা নয়"},
+    "fw.key_permanent": {"en": "Permanent water", "bn": "স্থায়ী জল"},
+    "fw.key_excluded": {"en": "Excluded terrain", "bn": "বাদ দেওয়া ভূখণ্ড"},
+    "fw.note": {"en": "Area check around Ghatal from Sentinel-1 radar. It does not prove damage to any single "
+                      "field. Contains modified Copernicus Sentinel data.",
+                "bn": "Sentinel-1 রাডার দিয়ে ঘাটালের আশেপাশের এলাকার পরীক্ষা। এটি কোনো একটি জমির ক্ষতির "
+                      "প্রমাণ নয়। এতে পরিবর্তিত Copernicus Sentinel ডেটা রয়েছে।"},
 
     # ------------------------------------------------------------ report form
     "report.title": {"en": "Report a loss", "bn": "ক্ষতির খবর দিন"},

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title_i18n %}data-i18n-title="{{ i18n_json(tx('fw.title')) }}"{% endblock %}
+{% block title %}{{ t('fw.title') }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{{ tb('fw.h1') }}</h1>
+  <p>{{ tb('fw.intro') }}</p>
+</section>
+
+{% if entries %}
+<section class="panel">
+  <h2>{{ tb('fw.key') }}</h2>
+  <ul class="map-key">
+    <li><span class="swatch swatch-flood"></span>{{ tb('fw.key_flood') }}</li>
+    <li><span class="swatch swatch-uncertain"></span>{{ tb('fw.key_uncertain') }}</li>
+    <li><span class="swatch swatch-not-flood"></span>{{ tb('fw.key_not_flood') }}</li>
+    <li><span class="swatch swatch-permanent"></span>{{ tb('fw.key_permanent') }}</li>
+    <li><span class="swatch swatch-excluded"></span>{{ tb('fw.key_excluded') }}</li>
+  </ul>
+</section>
+
+{% set badge = {'confirmed': 'badge-red', 'unconfirmed': 'badge-amber', 'rejected': 'badge-green', 'none': 'badge-grey'} %}
+{% for e in entries %}
+<section class="panel flood-entry">
+  <div class="panel-header">
+    <h2>{{ e.date_ist }}</h2>
+    {% if e.replay %}<span class="badge badge-blue">{{ tb('fw.replay') }}</span>{% endif %}
+  </div>
+  <dl class="kv">
+    <dt>{{ tb('fw.flood_area') }}</dt>
+    <dd>{% if e.flood_km2 is not none %}{{ '%.2f'|format(e.flood_km2) }} km²{% else %}—{% endif %}</dd>
+    <dt>{{ tb('fw.result') }}</dt>
+    <dd><span class="badge {{ badge[e.result] }}">{{ tb('fw.result_' ~ e.result) }}</span></dd>
+  </dl>
+  {% if e.map_name %}
+  <img class="flood-map" src="{{ url_for('flood_watch_map', name=e.map_name) }}" loading="lazy"
+       {{ ta({'alt': tx('fw.map_alt', date=e.date_ist)}) }}>
+  {% endif %}
+</section>
+{% endfor %}
+{% else %}
+<section class="panel"><p>{{ tb('fw.empty') }}</p></section>
+{% endif %}
+
+<p class="small muted">{{ tb('fw.note') }}</p>
+{% endblock %}

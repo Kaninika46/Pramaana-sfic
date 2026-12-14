@@ -90,7 +90,7 @@ against recorded hashes at `/verify`.
 | `scripts/` | Model validation and training, area flood monitor |
 | `artifacts/` | Validation results and monitor log / maps |
 | `docs/FIELD_TESTING.md` | Field test protocol and results |
-| `tests/` | `unittest` suites (69 automated tests) |
+| `tests/` | `unittest` suites (82 automated tests) |
 
 ## Windows PowerShell
 
@@ -178,6 +178,8 @@ python scripts/train_flood_rf.py --rows artifacts/validation/rf_samples_latest.j
 within 2 days, and writes `artifacts/monitor/log.jsonl` plus a PNG map. Each alert is marked
 `confirmed`, `contradicted` (suppressed) or `unconfirmed` (cloudy). Exit code 3 means alert.
 Run it daily (Sentinel-1 revisits every few days); passes already processed are skipped.
+The read-only `/flood-watch` page (English / Bengali) shows the latest result per scene from this
+log with its map; the home page shows a banner when the newest check is an alert from the last 7 days.
 
 ```powershell
 python scripts/monitor_flood.py

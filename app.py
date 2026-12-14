@@ -613,9 +613,86 @@ def parse_case_form() -> Tuple[Dict[str, Any], Dict[str, str]]:
 
 
 # --------------------------------------------------------------------------- views: public
+MONITOR_DIR = os.path.join(BASE_DIR, "artifacts", "monitor")
+MONITOR_LOG = os.path.join(MONITOR_DIR, "log.jsonl")  # written by scripts/monitor_flood.py
+_IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+_MAP_NAME = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9._-]*\.png")
+FLOOD_BANNER_DAYS = 7
+
+
+def _flood_result(entry: Dict[str, Any]) -> str:
+    """Plain-language outcome of one monitor check (key suffix for fw.result_*)."""
+    status = (entry.get("optical_check") or {}).get("status")
+    if entry.get("alert") is True:
+        if status == "confirmed":
+            return "confirmed"
+        if status in (None, "unconfirmed"):
+            return "unconfirmed"
+    elif entry.get("radar_alert") is True:
+        return "rejected"
+    return "none"
+
+
+def load_flood_watch(path: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Monitor log entries, the last line per scene only, newest acquisition first. Read-only."""
+    by_scene: Dict[str, Dict[str, Any]] = {}
+    try:
+        with open(path or MONITOR_LOG, encoding="utf-8") as fh:
+            lines = fh.readlines()
+    except OSError:
+        return []
+    for line in lines:
+        try:
+            entry = json.loads(line)
+            acquired = datetime.datetime.strptime(entry["acquired_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(
+                tzinfo=datetime.timezone.utc)
+        except (ValueError, KeyError, TypeError):
+            continue  # blank or malformed line
+        if not isinstance(entry, dict) or not entry.get("scene"):
+            continue
+        map_name = os.path.basename(str(entry.get("map_png") or ""))
+        by_scene[entry["scene"]] = {
+            "scene": entry["scene"],
+            "acquired": acquired,
+            "date_ist": acquired.astimezone(_IST).strftime("%d %b %Y"),
+            "flood_km2": entry.get("flood_km2"),
+            "alert": entry.get("alert") is True,
+            "result": _flood_result(entry),
+            "replay": str((entry.get("area") or {}).get("name") or "").startswith("replay"),
+            "map_name": map_name if _MAP_NAME.fullmatch(map_name) else None,
+        }
+    return sorted(by_scene.values(), key=lambda e: e["acquired"], reverse=True)
+
+
+def flood_banner(entries: List[Dict[str, Any]],
+                 now: Optional[datetime.datetime] = None) -> Optional[Dict[str, Any]]:
+    """The newest entry, if it is an alert acquired within the last FLOOD_BANNER_DAYS days."""
+    if not entries or not entries[0]["alert"]:
+        return None
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    age = now - entries[0]["acquired"]
+    return entries[0] if datetime.timedelta(0) <= age <= datetime.timedelta(days=FLOOD_BANNER_DAYS) else None
+
+
 @app.route("/")
 def index() -> str:
-    return render_template("home.html")
+    return render_template("home.html", flood_alert=flood_banner(load_flood_watch()))
+
+
+@app.route("/flood-watch")
+def flood_watch() -> str:
+    return render_template("flood_watch.html", entries=load_flood_watch())
+
+
+@app.route("/flood-watch/map/<name>")
+def flood_watch_map(name: str) -> Any:
+    """Monitor map images only: a .png directly inside artifacts/monitor/, nothing else."""
+    if not _MAP_NAME.fullmatch(name):
+        abort(404)
+    path = os.path.join(MONITOR_DIR, name)
+    if os.path.dirname(os.path.realpath(path)) != os.path.realpath(MONITOR_DIR) or not os.path.isfile(path):
+        abort(404)
+    return send_file(path, mimetype="image/png", max_age=300)
 
 
 def _consent_context() -> Dict[str, Any]:

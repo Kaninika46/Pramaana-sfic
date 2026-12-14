@@ -21,6 +21,7 @@
       <a href="{{ url_for('report') }}" {% if ep == 'report' %}aria-current="page"{% endif %}>{{ tb('nav.report') }}</a>
       <a href="{{ url_for('track') }}" {% if ep.startswith('track') %}aria-current="page"{% endif %}>{{ tb('nav.track') }}</a>
       <a href="{{ url_for('verify_file') }}" {% if ep == 'verify_file' %}aria-current="page"{% endif %}>{{ tb('nav.verify') }}</a>
+      <a href="{{ url_for('flood_watch') }}" {% if ep == 'flood_watch' %}aria-current="page"{% endif %}>{{ tb('nav.flood_watch') }}</a>
       <a href="{{ url_for('about') }}" {% if ep == 'about' %}aria-current="page"{% endif %}>{{ tb('nav.about') }}</a>
       {% if reviewer %}
         <a href="{{ url_for('reviewer_dashboard') }}" {% if ep.startswith('reviewer') %}aria-current="page"{% endif %}>{{ tb('nav.reviewer') }}</a>
