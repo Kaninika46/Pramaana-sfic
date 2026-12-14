@@ -197,10 +197,18 @@ STRINGS: Dict[str, Dict[str, str]] = {
                         "bn": "এটি আপনার নিজের আন্দাজ। মাপজোক নয়, আপনার আন্দাজ হিসেবেই লেখা থাকবে।"},
     "report.next_photos": {"en": "Next: photos →", "bn": "পরের ধাপ: ছবি →"},
     "report.s4": {"en": "Step 4 — Photos and documents", "bn": "ধাপ ৪ — ছবি ও কাগজপত্র"},
-    "report.s4_intro": {"en": "Take clear photos of the damaged field, including a wide photo showing "
-                              "landmarks. Files are stored exactly as uploaded. Up to 10 files, 10 MB each.",
-                        "bn": "ক্ষতিগ্রস্ত জমির পরিষ্কার ছবি তুলুন, আশেপাশের চেনা জিনিস (গাছ, রাস্তা, বাড়ি) দেখা "
-                              "যায় এমন একটি দূরের ছবিও তুলুন। ফাইলগুলি ঠিক যেমন আপলোড হয় তেমনই রাখা হয়। "
+    "report.s4_tip1": {"en": "One wide photo showing a landmark (tree, road, house).",
+                       "bn": "একটি দূরের ছবি, যাতে চেনা কিছু (গাছ, রাস্তা, বাড়ি) দেখা যায়।"},
+    "report.s4_tip2": {"en": "One close-up of the damaged plants.",
+                       "bn": "ক্ষতিগ্রস্ত ফসলের গাছের একটি কাছ থেকে তোলা ছবি।"},
+    "report.s4_tip3": {"en": "One photo showing the water depth against a stick or a person.",
+                       "bn": "একটি লাঠি বা একজন মানুষের পাশে জল কতটা উঁচু, তা দেখিয়ে একটি ছবি।"},
+    "report.s4_tip4": {"en": "Take photos with this page's camera button — photos forwarded on WhatsApp "
+                             "lose their date and location.",
+                       "bn": "এই পাতার ক্যামেরা বোতাম দিয়ে ছবি তুলুন — হোয়াটসঅ্যাপে ফরোয়ার্ড করা ছবিতে "
+                             "তারিখ আর জায়গার তথ্য থাকে না।"},
+    "report.s4_intro": {"en": "Files are stored exactly as uploaded. Up to 10 files, 10 MB each.",
+                        "bn": "ফাইলগুলি ঠিক যেমন আপলোড হয় তেমনই রাখা হয়। "
                               "সর্বোচ্চ ১০টি ফাইল, প্রতিটি ১০ MB পর্যন্ত।"},
     "report.doc_types": {"en": "PDF or photo", "bn": "PDF বা ছবি"},
     "report.photos_label": {"en": "Photos", "bn": "ছবি"},
