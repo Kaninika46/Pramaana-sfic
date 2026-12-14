@@ -127,11 +127,13 @@ STRINGS: Dict[str, Dict[str, str]] = {
                                          "বাকি। দেখুন <a href=\"{url}\">মাঠে পরীক্ষার বিবরণ (ইংরেজি)</a>।"},
 
     "home.flood_banner_html": {"en": "<strong>Possible flooding detected near Ghatal on {date}.</strong> "
-                                     "If your crop was damaged, <a href=\"{url}\">report it now</a> — the "
-                                     "official deadline is 72 hours.",
+                                     "If your crop was damaged, <a href=\"{url}\">record your evidence now</a>. "
+                                     "If it is insured under PMFBY, also tell your insurer within 72 hours — "
+                                     "Pramaana does not do this for you.",
                                "bn": "<strong>{date} তারিখে ঘাটালের কাছে সম্ভাব্য বন্যা ধরা পড়েছে।</strong> "
-                                     "আপনার ফসলের ক্ষতি হলে <a href=\"{url}\">এখনই খবর দিন</a> — সরকারি "
-                                     "সময়সীমা ৭২ ঘণ্টা।"},
+                                     "আপনার ফসলের ক্ষতি হলে <a href=\"{url}\">এখনই প্রমাণ লিখে রাখুন</a>। "
+                                     "ফসল প্রধানমন্ত্রী ফসল বিমা যোজনায় (PMFBY) বিমা করা থাকলে ৭২ ঘণ্টার মধ্যে "
+                                     "বিমা সংস্থাকেও জানান — প্রমাণ আপনার হয়ে এটা করে না।"},
     "home.flood_watch_html": {"en": "Satellite flood check for the Ghatal area: <a href=\"{url}\">Flood watch</a>.",
                               "bn": "ঘাটাল এলাকার উপগ্রহ দিয়ে বন্যা-পরীক্ষা: <a href=\"{url}\">বন্যা-নজরদারি</a>।"},
 
@@ -143,7 +145,7 @@ STRINGS: Dict[str, Dict[str, str]] = {
     "fw.empty": {"en": "No satellite checks have been recorded yet.",
                  "bn": "এখনও কোনো উপগ্রহ-পরীক্ষার ফল নেই।"},
     "fw.date": {"en": "Date (IST)", "bn": "তারিখ (ভারতীয় সময়)"},
-    "fw.flood_area": {"en": "Flood area", "bn": "বন্যার এলাকা"},
+    "fw.flood_area": {"en": "Area flagged by radar", "bn": "রাডারে চিহ্নিত এলাকা"},
     "fw.result": {"en": "Result", "bn": "ফল"},
     "fw.result_confirmed": {"en": "Flood detected, confirmed by Sentinel-2",
                             "bn": "বন্যা ধরা পড়েছে, Sentinel-2 উপগ্রহে নিশ্চিত"},
